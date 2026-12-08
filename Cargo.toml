@@ -17,7 +17,7 @@ boundary = "wire-contracts"
 external-actions = false
 
 [workspace]
-members = [".", "crates/bounded-io"]
+members = [".", "crates/bounded-io", "crates/schema-validation"]
 resolver = "3"
 
 [dependencies]

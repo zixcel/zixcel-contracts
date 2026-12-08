@@ -17,6 +17,13 @@ This dependency uses crates.io; no private registry is required.
 - Represent execution plans and receipts with explicit effect and result types.
 - Pass secret references instead of embedding credentials.
 
+## Independent workspace crates
+
+- [`zixcel-schema-validation`](crates/schema-validation/README.md): offline JSON
+  Schema Draft 2020-12 validation, explicit reference registration, strict JSON
+  object decoding, and structured violations. It owns no application schemas or
+  product policy. The source crate is independent of the root wire-contract crate.
+
 ## Example
 
 ```rust
