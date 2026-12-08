@@ -2,6 +2,16 @@ name: Verify Cargo distribution
 on:
   push:
     branches: [main, release/crates-io-zixcel-contracts-0.10.1-readme]
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'src/**'
+      - 'tests/**'
+      - 'crates/schema-validation/**'
+      - '.github/registry-release.json'
+      - '.github/scripts/archive_names.py'
+      - '.github/workflows/verify-cargo.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,10 +35,22 @@ jobs:
           cargo test --locked --all-features
           cargo clippy --locked --all-targets --all-features -- -D warnings
           cargo package --locked --registry crates-io
-          sha256sum target/package/${PACKAGE_ARCHIVE_ZIXCEL_CONTRACTS_CARGO}
+          sha256sum "target/package/${PACKAGE_ARCHIVE_ZIXCEL_CONTRACTS_CARGO}"
+      - name: Verify the standalone schema validation crate
+        run: |
+          cargo test --locked -p zixcel-schema-validation --all-features
+          cargo clippy --locked -p zixcel-schema-validation --all-targets --all-features -- -D warnings
+          cargo package --locked --manifest-path crates/schema-validation/Cargo.toml --all-features --registry crates-io
+          sha256sum "target/package/${PACKAGE_ARCHIVE_ZIXCEL_SCHEMA_VALIDATION_CARGO}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: zixcel-contracts-reviewed-distribution
           path: target/package/${{ env.PACKAGE_ARCHIVE_ZIXCEL_CONTRACTS_CARGO }}
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: zixcel-schema-validation-reviewed-distribution
+          path: target/package/${{ env.PACKAGE_ARCHIVE_ZIXCEL_SCHEMA_VALIDATION_CARGO }}
           if-no-files-found: error
           retention-days: 7

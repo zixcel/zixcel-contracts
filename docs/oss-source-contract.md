@@ -14,7 +14,7 @@ Same-function managed packages take priority when their actual capabilities fit.
 | --- | --- | --- |
 | `Cargo.toml` | `zixcel-contracts` | declared registry candidate; verify actual registry artifact |
 | `crates/bounded-io/Cargo.toml` | `zixcel-bounded-io` | source-only; publish=false |
-| `crates/schema-validation/Cargo.toml` | `zixcel-schema-validation` | independent source crate; registry publication not activated |
+| `crates/schema-validation/Cargo.toml` | `zixcel-schema-validation` | independent Cargo release candidate; verify actual registry availability separately |
 | `packages/management-contracts/package.json` | `@zixcel/management-contracts` | npm candidate; verify official version/provenance |
 
 Manifest versions and publish flags are declarations, not proof of published availability. Public npm exports and Rust implementation/docs belong to the manifests above; generated dist and sibling checkouts are not source-of-truth implementations.

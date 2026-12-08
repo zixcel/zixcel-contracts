@@ -10,6 +10,20 @@ For npm, `NPM_PUBLICATION_MODE=stage` (default) uses `npm stage publish` and sti
 
 Source PR CI verifies release-selection and archive-refusal tests without publishing. Tag preparation is independently gated by existing functional CI. No release tag, registry setting, production deployment or publication is created by adding this source configuration.
 
+## Independent Cargo packages
+
+Use `cargo/zixcel-contracts/v<version>` for the root crate or
+`cargo/zixcel-schema-validation/v<version>` for the offline schema validation
+crate. The release contract selects the owning manifest for each tag.
+`Verify Cargo distribution` builds and hashes each archive independently,
+including the schema crate on packaging-related pull requests.
+
+Adding a crate to the release contract does not register it with crates.io.
+The first version of a new crate requires a separately authorized bootstrap
+publication before Trusted Publishing can be configured for that crate. Do not
+add a long-lived token or change the existing OIDC-only release workflow.
+Do not create the schema crate release tag as part of source preparation.
+
 ## Public npm stage notice reconciliation
 
 The independent daily/manual `reconcile-npm-stages.yml` workflow closes only this

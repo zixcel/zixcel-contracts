@@ -19,6 +19,12 @@
       "manifest": "Cargo.toml",
       "name": "zixcel-contracts",
       "installDirectory": "."
+    },
+    {
+      "ecosystem": "cargo",
+      "manifest": "crates/schema-validation/Cargo.toml",
+      "name": "zixcel-schema-validation",
+      "installDirectory": "crates/schema-validation"
     }
   ]
 }
