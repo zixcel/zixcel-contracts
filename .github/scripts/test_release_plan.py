@@ -41,6 +41,27 @@ class ReleaseSelection(unittest.TestCase):
             self.assertEqual(module.select_package(root, contract, 'cargo', 'cargo/tool/v0.2.0')['version'], '0.2.0')
             path.write_text('[package]\nname="tool"\nversion="0.2.0"\npublish=false\n')
             with self.assertRaises(ValueError): module.select_package(root, contract, 'cargo', 'v0.2.0')
+    def test_repository_contract_keeps_cargo_targets_distinct(self):
+        root = Path(__file__).resolve().parents[2]
+        contract = json.loads((root / '.github/registry-release.json').read_text())
+        cargo_targets = [item for item in contract['packages'] if item['ecosystem'] == 'cargo']
+        self.assertEqual(
+            {(item['name'], item['manifest']) for item in cargo_targets},
+            {
+                ('zixcel-contracts', 'Cargo.toml'),
+                ('zixcel-schema-validation', 'crates/schema-validation/Cargo.toml'),
+            },
+        )
+        for item in cargo_targets:
+            manifest = module.tomllib.loads((root / item['manifest']).read_text())
+            version = manifest['package']['version']
+            tag = f"cargo/{item['name']}/v{version}"
+            self.assertEqual(module.select_package(root, contract, 'cargo', tag)['manifest'], item['manifest'])
+            with self.assertRaises(ValueError):
+                module.select_package(root, contract, 'cargo', f'v{version}')
+        with self.assertRaises(ValueError):
+            module.select_package(root, contract, 'cargo', 'cargo/zixcel-bounded-io/v0.1.0')
+
     def test_source_rejects_wrong_owner_and_branch_before_network(self):
         contract = {'repository': 'owner/repo'}
         for environment in [{'GITHUB_REPOSITORY': 'wrong/repo'}, {'GITHUB_REPOSITORY': 'owner/repo', 'GITHUB_REF_TYPE': 'branch'}]:
