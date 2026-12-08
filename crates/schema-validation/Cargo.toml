@@ -1,0 +1,22 @@
+[package]
+name = "zixcel-schema-validation"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Offline JSON Schema validation for caller-supplied data contracts"
+repository = "https://github.com/zixcel/zixcel-contracts"
+readme = "README.md"
+publish = ["crates-io"]
+
+[package.metadata.zixcel]
+boundary = "offline-schema-validation"
+external-actions = false
+
+[dependencies]
+jsonschema = { version = "0.65.0", default-features = false, features = ["arbitrary-precision"] }
+serde = "1.0.228"
+serde_json = { version = "1.0.149", features = ["arbitrary_precision", "raw_value"] }
+
+[lints.rust]
+unsafe_code = "forbid"

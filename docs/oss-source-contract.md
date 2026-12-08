@@ -14,6 +14,7 @@ Same-function managed packages take priority when their actual capabilities fit.
 | --- | --- | --- |
 | `Cargo.toml` | `zixcel-contracts` | declared registry candidate; verify actual registry artifact |
 | `crates/bounded-io/Cargo.toml` | `zixcel-bounded-io` | source-only; publish=false |
+| `crates/schema-validation/Cargo.toml` | `zixcel-schema-validation` | independent source crate; registry publication not activated |
 | `packages/management-contracts/package.json` | `@zixcel/management-contracts` | npm candidate; verify official version/provenance |
 
 Manifest versions and publish flags are declarations, not proof of published availability. Public npm exports and Rust implementation/docs belong to the manifests above; generated dist and sibling checkouts are not source-of-truth implementations.
@@ -54,6 +55,7 @@ a filename or schema declaration does not grant product or cloud authority.
 | --- | --- | --- |
 | `zixcel-contracts` | [Cargo.toml](../Cargo.toml) | Versioned wire contracts for independent Zixcel connectors |
 | `zixcel-bounded-io` | [crates/bounded-io/Cargo.toml](../crates/bounded-io/Cargo.toml) | Caller-budgeted physical intake; no owner, semantic or storage policy |
+| `zixcel-schema-validation` | [crates/schema-validation/Cargo.toml](../crates/schema-validation/Cargo.toml) | Strict JSON object intake and offline validation of caller-owned schemas |
 | `@zixcel/management-contracts` | [packages/management-contracts/package.json](../packages/management-contracts/package.json) | Versioned provider-neutral management metadata JSON Schemas |
 
 For source acceptance, run each applicable functional CI job with the committed

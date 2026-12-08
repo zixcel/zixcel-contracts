@@ -66,6 +66,25 @@
         "check": "npm run validate && npm test",
         "prepack": "npm run check"
       }
+    },
+    {
+      "manifest": "crates/schema-validation/Cargo.toml",
+      "package": "zixcel-schema-validation",
+      "ecosystem": "rust",
+      "description": "Offline JSON Schema validation for caller-supplied data contracts",
+      "interfaces": {
+        "lib": "crates/schema-validation/src/lib.rs",
+        "features": {},
+        "bins": [],
+        "public_modules": [],
+        "public_reexports": [
+          "OfflineValidator",
+          "Violation",
+          "parse_object"
+        ],
+        "implicit_bins": []
+      },
+      "declared_commands": {}
     }
   ],
   "schema_definitions": [
@@ -101,7 +120,8 @@
     "src/workspace_action.rs",
     "tests/contracts.rs",
     "tests/workspace_contracts.rs",
-    "tests/workspace_projection.rs"
+    "tests/workspace_projection.rs",
+    "crates/schema-validation/tests/offline.rs"
   ],
   "example_sources": [],
   "workflow_definitions": [
